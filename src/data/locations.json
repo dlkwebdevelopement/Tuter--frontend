@@ -1,0 +1,18 @@
+[
+    {
+        "governorate": "Capital Governorate",
+        "areas": ["Manama", "Juffair", "Seef", "Sanabis", "Diplomatic Area", "Adliya", "Hoora", "Gudaibiya"]
+    },
+    {
+        "governorate": "Northern Governorate",
+        "areas": ["Saar", "Budaiya", "Diraz", "Bani Jamra", "Barbar", "Janabiya", "Hamala", "Karbabad"]
+    },
+    {
+        "governorate": "Southern Governorate",
+        "areas": ["Riffa", "East Riffa", "West Riffa", "Isa Town", "Zallaq", "Askar", "Jaw", "Sakhir"]
+    },
+    {
+        "governorate": "Muharraq Governorate",
+        "areas": ["Muharraq", "Hidd", "Arad", "Galali", "Diyar Al Muharraq", "Busaiteen", "Amwaj Islands"]
+    }
+]

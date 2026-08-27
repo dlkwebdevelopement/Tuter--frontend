@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Dashboard | Tutor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Avenir', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#059669', /* Emerald 600 */
+                            secondary: '#0D9488', /* Teal 600 */
+                            accent: '#F59E0B', /* Amber 500 */
+                            light: '#F8FAFC',
+                            dark: '#0F172A',
+                            gray: '#64748B',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 10px 25px -5px rgba(5, 150, 105, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-brand-light min-h-screen text-brand-dark antialiased font-sans">
+    
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r border-slate-200 flex flex-col hidden md:flex shrink-0 shadow-[0_0_30px_rgba(0,0,0,0.02)] z-20">
+            <div class="h-[80px] flex items-center px-6 border-b border-slate-100">
+                <a href="/" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-secondary flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-bold tracking-tight leading-tight">Academy Panel</span>
+                        <span class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Tutor Admin</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="flex-1 overflow-y-auto py-6 px-4 hide-scrollbar flex flex-col gap-1">
+                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Menu</div>
+                
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors bg-brand-primary/10 text-brand-primary font-semibold">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                    <span>Dashboard Overview</span>
+                </button>
+
+                <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 hover:bg-slate-50 hover:text-brand-dark transition-colors font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                    <span>Academy Profile</span>
+                </button>
+                
+                <button onclick="switchTab('leads')" id="nav-leads" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 hover:bg-slate-50 hover:text-brand-dark transition-colors font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                    <span>Lead Management</span>
+                </button>
+
+                <button onclick="switchTab('students')" id="nav-students" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 hover:bg-slate-50 hover:text-brand-dark transition-colors font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                    <span>Student Management</span>
+                </button>
+                
+                <button onclick="switchTab('reports')" id="nav-reports" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 hover:bg-slate-50 hover:text-brand-dark transition-colors font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                    <span>Reports</span>
+                </button>
+
+                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-6 mb-2 px-2">System</div>
+
+                <button onclick="switchTab('notifications')" id="nav-notifications" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 hover:bg-slate-50 hover:text-brand-dark transition-colors font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                    <span>Notifications</span>
+                </button>
+
+                <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 hover:bg-slate-50 hover:text-brand-dark transition-colors font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    <span>Settings</span>
+                </button>
+
+            </div>
+            
+            <div class="p-4 border-t border-slate-100">
+                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col h-full bg-[#F8FAFC] overflow-hidden relative">
+            
+            <!-- Top Header -->
+            <header class="h-[80px] bg-white border-b border-slate-200 flex items-center justify-between px-6 lg:px-10 shrink-0 z-10">
+                
+                <div class="flex items-center gap-4">
+                    <button class="md:hidden p-2 text-slate-500 hover:bg-slate-100 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
+                    <h1 id="header-title" class="text-xl sm:text-2xl font-bold text-brand-dark">Dashboard Overview</h1>
+                </div>
+
+                <div class="flex items-center gap-5">
+                    <!-- Search -->
+                    <div class="hidden sm:flex items-center bg-slate-100 rounded-full px-4 py-2 border border-transparent focus-within:bg-white focus-within:border-brand-primary/30 focus-within:shadow-sm transition-all w-64">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                        <input type="text" placeholder="Search students, leads..." class="bg-transparent border-none focus:outline-none text-sm ml-2 w-full text-brand-dark">
+                    </div>
+                    
+                    <!-- Notification Bell -->
+                    <button class="relative p-2 text-slate-400 hover:text-brand-primary transition-colors rounded-full hover:bg-brand-primary/5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                        <span class="absolute top-1 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
+                    </button>
+
+                    <!-- Profile Dropdown -->
+                    <div class="flex items-center gap-3 cursor-pointer pl-4 border-l border-slate-200">
+                        <div class="w-9 h-9 rounded-full bg-emerald-100 flex items-center justify-center text-brand-primary font-bold text-sm shrink-0 overflow-hidden border border-emerald-200">
+                            SA
+                        </div>
+                        <div class="hidden lg:block">
+                            <div class="text-sm font-bold text-brand-dark leading-tight">Elite Sports Academy</div>
+                            <div class="text-[11px] font-medium text-slate-500">Academy Admin</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Area -->
+            <div class="flex-1 overflow-y-auto p-6 lg:p-10 hide-scrollbar">
+                <div class="max-w-6xl mx-auto pb-10">
+
+                    <!-- Dashboard Tab -->
+                    <div id="tab-dashboard" class="tab-content active">
+                        
+                        <!-- Summary Cards -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                            <!-- Card 1: Total Leads -->
+                            <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow group">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 group-hover:scale-110 transition-transform">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                                    </div>
+                                    <span class="text-xs font-bold text-emerald-500 bg-emerald-50 px-2 py-1 rounded-md">+24%</span>
+                                </div>
+                                <div>
+                                    <div class="text-3xl font-bold text-brand-dark mb-1">842</div>
+                                    <div class="text-sm font-medium text-slate-500">Total Leads</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 2: New Leads -->
+                            <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow group">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
+                                    </div>
+                                    <span class="text-xs font-bold text-emerald-500 bg-emerald-50 px-2 py-1 rounded-md">+12</span>
+                                </div>
+                                <div>
+                                    <div class="text-3xl font-bold text-brand-dark mb-1">45</div>
+                                    <div class="text-sm font-medium text-slate-500">New Leads (This Week)</div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Converted -->
+                            <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow group">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="text-3xl font-bold text-brand-dark mb-1">620</div>
+                                    <div class="text-sm font-medium text-slate-500">Converted Students</div>
+                                </div>
+                            </div>
+
+                            <!-- Card 4: Active Students -->
+                            <div class="bg-gradient-to-br from-brand-primary to-brand-secondary rounded-2xl p-5 shadow-lg flex flex-col justify-between relative overflow-hidden group">
+                                <div class="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-xl group-hover:bg-white/20 transition-colors"></div>
+                                <div class="relative z-10 flex items-center justify-between mb-4 text-white">
+                                    <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                                    </div>
+                                </div>
+                                <div class="relative z-10 text-white">
+                                    <div class="text-3xl font-bold mb-1">450</div>
+                                    <div class="text-sm font-medium text-white/80">Active Students</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            
+                            <!-- Left: Tables -->
+                            <div class="lg:col-span-2 flex flex-col gap-8">
+                                
+                                <!-- Recent Leads Table -->
+                                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                                    <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+                                        <h2 class="text-lg font-bold text-brand-dark">Recent Lead Requests</h2>
+                                        <button onclick="switchTab('leads')" class="text-sm font-semibold text-brand-primary hover:text-brand-secondary transition-colors">View All Leads</button>
+                                    </div>
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full text-left border-collapse">
+                                            <thead>
+                                                <tr class="bg-slate-50 text-xs uppercase text-slate-500 font-semibold border-b border-slate-100">
+                                                    <th class="py-3 px-6">Prospect Info</th>
+                                                    <th class="py-3 px-6">Interest</th>
+                                                    <th class="py-3 px-6">Status</th>
+                                                    <th class="py-3 px-6 text-right">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="text-sm">
+                                                <tr class="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+                                                    <td class="py-3 px-6">
+                                                        <div class="font-bold text-brand-dark">Vikram Singh</div>
+                                                        <div class="text-xs text-slate-500">+91 9876543210</div>
+                                                    </td>
+                                                    <td class="py-3 px-6 font-medium text-slate-700">Cricket Coaching</td>
+                                                    <td class="py-3 px-6">
+                                                        <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">New</span>
+                                                    </td>
+                                                    <td class="py-3 px-6 text-right">
+                                                        <button class="bg-brand-primary text-white px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-emerald-700 transition-colors">Contact</button>
+                                                    </td>
+                                                </tr>
+                                                <tr class="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+                                                    <td class="py-3 px-6">
+                                                        <div class="font-bold text-brand-dark">Ananya Sharma</div>
+                                                        <div class="text-xs text-slate-500">+91 9123456789</div>
+                                                    </td>
+                                                    <td class="py-3 px-6 font-medium text-slate-700">Swimming - Beginners</td>
+                                                    <td class="py-3 px-6">
+                                                        <span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Follow Up</span>
+                                                    </td>
+                                                    <td class="py-3 px-6 text-right">
+                                                        <button class="border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-slate-50 transition-colors">Details</button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Activity Feed -->
+                            <div class="flex flex-col gap-8">
+                                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden flex-1">
+                                    <div class="px-6 py-5 border-b border-slate-100">
+                                        <h2 class="text-lg font-bold text-brand-dark">Recent Activity</h2>
+                                    </div>
+                                    <div class="p-6">
+                                        <div class="relative border-l-2 border-slate-100 ml-3 space-y-6">
+                                            
+                                            <div class="relative pl-5">
+                                                <div class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-white"></div>
+                                                <div class="text-xs text-slate-400 mb-0.5">1 hour ago</div>
+                                                <div class="text-sm font-bold text-brand-dark">Student Enrolled</div>
+                                                <div class="text-sm text-slate-600 mt-1"><span class="font-semibold text-brand-dark">Ravi Kumar</span> enrolled in Basketball Advanced.</div>
+                                            </div>
+
+                                            <div class="relative pl-5">
+                                                <div class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-brand-primary ring-4 ring-white"></div>
+                                                <div class="text-xs text-slate-400 mb-0.5">3 hours ago</div>
+                                                <div class="text-sm font-bold text-brand-dark">New Lead via Portal</div>
+                                                <div class="text-sm text-slate-600 mt-1">New enquiry received for Tennis Coaching.</div>
+                                            </div>
+
+                                            <div class="relative pl-5">
+                                                <div class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-white"></div>
+                                                <div class="text-xs text-slate-400 mb-0.5">Yesterday, 4:00 PM</div>
+                                                <div class="text-sm font-bold text-brand-dark">Follow-Up Note Added</div>
+                                                <div class="text-sm text-slate-600 mt-1">Called parent of <span class="font-semibold text-brand-dark">Sanjay</span>, scheduling trial class.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Academy Profile Tab -->
+                    <div id="tab-profile" class="tab-content">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <!-- Left: Profile Info -->
+                            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col items-center">
+                                <div class="w-32 h-32 rounded-2xl overflow-hidden mb-4 border-4 border-emerald-50 bg-emerald-100 flex items-center justify-center text-4xl font-bold text-brand-primary">
+                                    ESA
+                                </div>
+                                <h3 class="text-xl font-bold text-brand-dark text-center">Elite Sports Academy</h3>
+                                <p class="text-brand-primary font-medium text-sm mb-4">Multi-Sport Complex</p>
+                                <div class="w-full border-t border-slate-100 pt-4 flex flex-col gap-3">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-slate-500">Established</span>
+                                        <span class="font-bold text-brand-dark">2015</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-slate-500">Location</span>
+                                        <span class="font-bold text-brand-dark">Mumbai, India</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-slate-500">Total Coaches</span>
+                                        <span class="font-bold text-brand-dark">12</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="w-full mt-6">
+                                    <h4 class="text-sm font-bold text-brand-dark mb-2">Sports Categories</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-2 py-1 rounded">Cricket</span>
+                                        <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-2 py-1 rounded">Football</span>
+                                        <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-2 py-1 rounded">Tennis</span>
+                                        <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-2 py-1 rounded">Swimming</span>
+                                        <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-2 py-1 rounded">Basketball</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Edit Form & Gallery -->
+                            <div class="lg:col-span-2 flex flex-col gap-8">
+                                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                                    <div class="px-6 py-5 border-b border-slate-100">
+                                        <h2 class="text-lg font-bold text-brand-dark">Edit Academy Profile</h2>
+                                    </div>
+                                    <div class="p-6">
+                                        <form class="flex flex-col gap-5">
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                                <div class="md:col-span-2">
+                                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Academy Name</label>
+                                                    <input type="text" value="Elite Sports Academy" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all">
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Email Address</label>
+                                                    <input type="email" value="contact@elitesports.com" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all">
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Phone Number</label>
+                                                    <input type="text" value="+91 9988776655" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all">
+                                                </div>
+                                                <div class="md:col-span-2">
+                                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Description</label>
+                                                    <textarea rows="3" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all">Premier sports training facility offering expert coaching across multiple disciplines for all age groups.</textarea>
+                                                </div>
+                                            </div>
+                                            <div class="flex justify-end mt-2">
+                                                <button type="button" class="bg-brand-primary text-white font-semibold py-2 px-6 rounded-lg hover:bg-emerald-700 transition-colors">Save Details</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                                    <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center">
+                                        <h2 class="text-lg font-bold text-brand-dark">Facility Gallery</h2>
+                                        <button class="text-sm text-brand-primary font-semibold hover:underline">Upload Images</button>
+                                    </div>
+                                    <div class="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                        <div class="aspect-square bg-slate-100 rounded-xl overflow-hidden"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover"></div>
+                                        <div class="aspect-square bg-slate-100 rounded-xl overflow-hidden"><img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover"></div>
+                                        <div class="aspect-square bg-slate-100 rounded-xl overflow-hidden"><img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover"></div>
+                                        <div class="aspect-square bg-slate-100 rounded-xl overflow-hidden border-2 border-dashed border-slate-300 flex items-center justify-center text-slate-400 cursor-pointer hover:bg-slate-50 hover:text-brand-primary transition-colors">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lead Management Tab -->
+                    <div id="tab-leads" class="tab-content">
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="px-6 py-5 border-b border-slate-100 flex flex-wrap gap-4 items-center justify-between bg-slate-50/50">
+                                <h2 class="text-lg font-bold text-brand-dark">Lead Pipeline</h2>
+                                <div class="flex gap-2">
+                                    <select class="bg-white border border-slate-200 text-slate-700 px-3 py-2 rounded-lg text-sm font-medium focus:outline-none focus:border-brand-primary">
+                                        <option>All Statuses</option>
+                                        <option>New</option>
+                                        <option>Follow Up</option>
+                                        <option>Converted</option>
+                                        <option>Closed</option>
+                                    </select>
+                                    <button class="bg-white border border-slate-200 text-slate-600 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors flex items-center gap-2">
+                                        Export
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-50 text-xs uppercase text-slate-500 font-semibold border-b border-slate-100">
+                                            <th class="py-4 px-6">Lead Details</th>
+                                            <th class="py-4 px-6">Enquiry Type</th>
+                                            <th class="py-4 px-6">Status</th>
+                                            <th class="py-4 px-6">Date Added</th>
+                                            <th class="py-4 px-6 text-right">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-sm">
+                                        <tr class="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+                                            <td class="py-4 px-6">
+                                                <div class="font-bold text-brand-dark">Vikram Singh</div>
+                                                <div class="text-xs text-slate-500">+91 9876543210 • vikram@email.com</div>
+                                            </td>
+                                            <td class="py-4 px-6 font-medium text-slate-700">Cricket Coaching (Under 14)</td>
+                                            <td class="py-4 px-6">
+                                                <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">New Request</span>
+                                            </td>
+                                            <td class="py-4 px-6 text-slate-500">Today</td>
+                                            <td class="py-4 px-6 text-right space-x-2">
+                                                <button class="text-brand-primary hover:text-emerald-800 font-semibold text-sm">Add Note</button>
+                                                <button class="text-indigo-600 hover:text-indigo-800 font-semibold text-sm">Update Status</button>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+                                            <td class="py-4 px-6">
+                                                <div class="font-bold text-brand-dark">Ananya Sharma</div>
+                                                <div class="text-xs text-slate-500">+91 9123456789 • parent@email.com</div>
+                                            </td>
+                                            <td class="py-4 px-6 font-medium text-slate-700">Swimming - Beginners</td>
+                                            <td class="py-4 px-6">
+                                                <span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Follow Up</span>
+                                            </td>
+                                            <td class="py-4 px-6 text-slate-500">Yesterday</td>
+                                            <td class="py-4 px-6 text-right space-x-2">
+                                                <button class="text-brand-primary hover:text-emerald-800 font-semibold text-sm">Add Note</button>
+                                                <button class="text-indigo-600 hover:text-indigo-800 font-semibold text-sm">Update Status</button>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+                                            <td class="py-4 px-6">
+                                                <div class="font-bold text-brand-dark">Karan Desai</div>
+                                                <div class="text-xs text-slate-500">+91 9988112233 • karan@email.com</div>
+                                            </td>
+                                            <td class="py-4 px-6 font-medium text-slate-700">Tennis Coaching (Weekend)</td>
+                                            <td class="py-4 px-6">
+                                                <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Converted</span>
+                                            </td>
+                                            <td class="py-4 px-6 text-slate-500">Oct 12, 2024</td>
+                                            <td class="py-4 px-6 text-right space-x-2">
+                                                <button class="text-slate-400 cursor-not-allowed font-semibold text-sm">Add Note</button>
+                                                <button class="text-emerald-600 font-semibold text-sm">View Profile</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Management Tab -->
+                    <div id="tab-students" class="tab-content">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-bold text-brand-dark">Enrolled Students (450)</h2>
+                            <button class="bg-brand-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-sm">Add New Student</button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Student Card 1 -->
+                            <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 font-bold text-lg flex items-center justify-center shrink-0">RK</div>
+                                    <div>
+                                        <h3 class="font-bold text-brand-dark leading-tight">Ravi Kumar</h3>
+                                        <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-1.5 py-0.5 rounded mt-1 inline-block uppercase">Active</span>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-50 rounded-lg p-3 text-sm flex flex-col gap-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-500">Program</span>
+                                        <span class="font-semibold text-brand-dark">Basketball Adv.</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-500">Enrolled</span>
+                                        <span class="font-semibold text-brand-dark">Oct 2024</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between mt-auto pt-2">
+                                    <button class="text-slate-500 hover:text-brand-primary text-sm font-semibold transition-colors flex items-center gap-1">Contact Parent</button>
+                                    <button class="text-brand-primary hover:text-emerald-800 text-sm font-semibold transition-colors">Full Details</button>
+                                </div>
+                            </div>
+
+                            <!-- Student Card 2 -->
+                            <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-purple-100 text-purple-600 font-bold text-lg flex items-center justify-center shrink-0">SP</div>
+                                    <div>
+                                        <h3 class="font-bold text-brand-dark leading-tight">Sana Patel</h3>
+                                        <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-1.5 py-0.5 rounded mt-1 inline-block uppercase">Active</span>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-50 rounded-lg p-3 text-sm flex flex-col gap-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-500">Program</span>
+                                        <span class="font-semibold text-brand-dark">Tennis U-12</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-500">Enrolled</span>
+                                        <span class="font-semibold text-brand-dark">Sep 2024</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between mt-auto pt-2">
+                                    <button class="text-slate-500 hover:text-brand-primary text-sm font-semibold transition-colors flex items-center gap-1">Contact Parent</button>
+                                    <button class="text-brand-primary hover:text-emerald-800 text-sm font-semibold transition-colors">Full Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports Tab -->
+                    <div id="tab-reports" class="tab-content">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
+                                <h3 class="font-bold text-brand-dark text-lg mb-2">Total Admissions</h3>
+                                <div class="text-4xl font-black text-brand-primary mb-2">124</div>
+                                <p class="text-sm text-slate-500">This Quarter</p>
+                            </div>
+                            <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
+                                <h3 class="font-bold text-brand-dark text-lg mb-2">Conversion Rate</h3>
+                                <div class="text-4xl font-black text-indigo-600 mb-2">32%</div>
+                                <p class="text-sm text-slate-500">Of total inquiries</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-bold text-brand-dark text-lg">Student Enrollment Trends (Monthly)</h3>
+                                <button class="text-sm font-semibold text-brand-primary border border-brand-primary px-3 py-1.5 rounded hover:bg-brand-primary hover:text-white transition-colors">Download PDF</button>
+                            </div>
+                            <div class="flex items-end justify-between h-48 mt-4 border-b border-slate-200 pb-2">
+                                <div class="w-[8%] bg-emerald-200 rounded-t-sm h-[30%]"></div>
+                                <div class="w-[8%] bg-emerald-300 rounded-t-sm h-[40%]"></div>
+                                <div class="w-[8%] bg-emerald-400 rounded-t-sm h-[60%]"></div>
+                                <div class="w-[8%] bg-brand-primary rounded-t-sm h-[80%]"></div>
+                                <div class="w-[8%] bg-emerald-500 rounded-t-sm h-[75%]"></div>
+                                <div class="w-[8%] bg-emerald-400 rounded-t-sm h-[65%]"></div>
+                                <div class="w-[8%] bg-emerald-600 rounded-t-sm h-[90%]"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-slate-500 mt-3 font-semibold uppercase">
+                                <span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Tab -->
+                    <div id="tab-notifications" class="tab-content">
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden max-w-4xl mx-auto">
+                            <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+                                <h2 class="text-lg font-bold text-brand-dark">Academy Notifications</h2>
+                                <button class="text-sm font-semibold text-brand-primary hover:text-brand-secondary transition-colors">Mark all as read</button>
+                            </div>
+                            <div class="flex flex-col">
+                                <!-- Unread Notification -->
+                                <div class="p-5 border-b border-slate-50 bg-emerald-50/50 flex items-start gap-4 hover:bg-slate-50 transition-colors">
+                                    <div class="w-10 h-10 rounded-full bg-brand-primary/10 text-brand-primary flex items-center justify-center shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-sm text-brand-dark">New Lead: Cricket Coaching</h4>
+                                        <p class="text-sm text-slate-600 mt-1">A new prospect (Vikram Singh) has inquired about Cricket Coaching via the platform.</p>
+                                        <span class="text-xs font-semibold text-brand-primary mt-2 block">10 minutes ago</span>
+                                    </div>
+                                    <div class="w-2 h-2 rounded-full bg-brand-primary mt-2"></div>
+                                </div>
+                                <!-- Read Notification -->
+                                <div class="p-5 border-b border-slate-50 flex items-start gap-4 hover:bg-slate-50 transition-colors">
+                                    <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-sm text-brand-dark">Student Converted</h4>
+                                        <p class="text-sm text-slate-600 mt-1">Karan Desai has successfully enrolled and paid for the Tennis Coaching weekend batch.</p>
+                                        <span class="text-xs text-slate-400 mt-2 block">Oct 12, 2024</span>
+                                    </div>
+                                </div>
+                                <!-- Read Notification -->
+                                <div class="p-5 flex items-start gap-4 hover:bg-slate-50 transition-colors">
+                                    <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-sm text-brand-dark">Follow-Up Reminder</h4>
+                                        <p class="text-sm text-slate-600 mt-1">Reminder: Call parents of Ananya Sharma today regarding trial swimming classes.</p>
+                                        <span class="text-xs text-slate-400 mt-2 block">Yesterday</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div id="tab-settings" class="tab-content">
+                        <div class="max-w-3xl mx-auto flex flex-col gap-6">
+                            
+                            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                                <div class="px-6 py-5 border-b border-slate-100">
+                                    <h2 class="text-lg font-bold text-brand-dark">Notification Settings</h2>
+                                    <p class="text-sm text-slate-500 mt-1">Manage how you receive alerts from the Tutor platform.</p>
+                                </div>
+                                <div class="p-6 flex flex-col gap-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-bold text-sm text-brand-dark">Email Notifications</div>
+                                            <div class="text-xs text-slate-500">Receive emails for new leads and enrollments</div>
+                                        </div>
+                                        <div class="relative inline-block w-12 align-middle select-none transition duration-200 ease-in">
+                                            <input type="checkbox" name="toggle" id="toggle1" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-brand-primary transition-transform duration-300 translate-x-6"/>
+                                            <label for="toggle1" class="toggle-label block overflow-hidden h-6 rounded-full bg-brand-primary cursor-pointer"></label>
+                                        </div>
+                                    </div>
+                                    <hr class="border-slate-100">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-bold text-sm text-brand-dark">SMS Alerts</div>
+                                            <div class="text-xs text-slate-500">Get text messages for urgent reminders</div>
+                                        </div>
+                                        <div class="relative inline-block w-12 align-middle select-none transition duration-200 ease-in">
+                                            <input type="checkbox" name="toggle" id="toggle2" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-300 transition-transform duration-300 translate-x-0"/>
+                                            <label for="toggle2" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                                <div class="px-6 py-5 border-b border-slate-100">
+                                    <h2 class="text-lg font-bold text-brand-dark">Password Management</h2>
+                                </div>
+                                <div class="p-6">
+                                    <form class="flex flex-col gap-4">
+                                        <div>
+                                            <label class="block text-sm font-semibold text-slate-700 mb-1">Current Password</label>
+                                            <input type="password" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-semibold text-slate-700 mb-1">New Password</label>
+                                            <input type="password" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-semibold text-slate-700 mb-1">Confirm New Password</label>
+                                            <input type="password" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+                                        </div>
+                                        <div class="mt-2">
+                                            <button type="button" class="bg-slate-800 text-white font-semibold py-2 px-6 rounded-lg hover:bg-slate-900 transition-colors">Update Password</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Simple Vanilla JS for Tab Switching -->
+    <script>
+        const titles = {
+            'dashboard': 'Dashboard Overview',
+            'profile': 'Academy Profile',
+            'leads': 'Lead Management',
+            'students': 'Student Management',
+            'reports': 'Reports & Analytics',
+            'notifications': 'Notifications',
+            'settings': 'Account Settings'
+        };
+
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show active tab
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            // Update Header Title
+            document.getElementById('header-title').innerText = titles[tabId];
+
+            // Update active state in sidebar
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 hover:bg-slate-50 hover:text-brand-dark transition-colors font-medium';
+            });
+            
+            // Highlight active button
+            const activeBtn = document.getElementById('nav-' + tabId);
+            if(activeBtn) {
+                activeBtn.className = 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors bg-brand-primary/10 text-brand-primary font-semibold';
+            }
+        }
+    </script>
+</body>
+</html>

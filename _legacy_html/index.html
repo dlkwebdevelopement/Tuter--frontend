@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor - Learn Anything | Premium Educational Marketplace</title>
+    <meta name="description"
+        content="Tutor is a premium educational marketplace where students can find tutors for academics, sports, music, dance, swimming, languages, and professional courses.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Avenir', 'Avenir Next', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#2563EB',
+                            secondary: '#7C3AED',
+                            accent: '#06B6D4',
+                            light: '#F8FAFC',
+                            dark: '#0F172A',
+                            gray: '#64748B',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 10px 25px -5px rgba(37, 99, 235, 0.3)',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-down': 'slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism adjustments for sticky scroll */
+        .header-scrolled {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08) !important;
+            backdrop-filter: blur(16px) saturate(180%);
+        }
+
+        /* Mobile Menu Slide Animation */
+        #mobile-menu {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+
+        .menu-open {
+            transform: translateX(0) !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Typewriter Cursor Animation */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #2563EB;
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Animated Gradient Orbs */
+        .orb-pulse {
+            animation: orbPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes orbPulse {
+            0% {
+                transform: scale(1) translate(0, 0);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1.1) translate(20px, -20px);
+                opacity: 0.8;
+            }
+        }
+
+        /* Floating Cards Animation */
+        .float-slow {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-medium {
+            animation: float 5s ease-in-out infinite reverse;
+        }
+
+        .float-fast {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Hide scrollbar for chips */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-light min-h-screen text-brand-dark antialiased selection:bg-brand-primary selection:text-white">
+
+    <!-- Header -->
+    <header id="main-header"
+        class="fixed top-0 left-0 right-0 h-[80px] bg-white/75 backdrop-blur-xl border-b border-slate-200/80 shadow-soft z-50 transition-all duration-300 animate-slide-down">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
+
+            <!-- LEFT: Brand Logo & Title -->
+            <a href="/"
+                class="flex items-center gap-2 cursor-pointer group focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 rounded-xl p-1 transition-all"
+                aria-label="Tutor Home">
+                <div
+                    class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-primary to-brand-secondary flex items-center justify-center text-white shadow-lg group-hover:scale-[1.05] group-hover:shadow-glow transition-all duration-300 ease-out">
+                    <!-- Academic Cap Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path
+                            d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[22px] font-bold text-brand-dark tracking-tight leading-none mb-1">Tutor</span>
+                    <span
+                        class="text-[10px] font-semibold text-brand-gray tracking-[0.2em] uppercase leading-none">Learn
+                        Anything</span>
+                </div>
+            </a>
+
+            <!-- RIGHT ALIGNED CONTENT: Navigation & Actions -->
+            <div class="hidden lg:flex items-center gap-3">
+                <nav class="flex items-center gap-8" aria-label="Main Navigation">
+                    <a href="#"
+                        class="text-[14px] font-medium text-slate-600 hover:text-brand-dark hover:border-brand-primary border-b-2 border-transparent transition-all py-1">Become
+                        a Tutor</a>
+                    <a href="#"
+                        class="text-[14px] font-bold text-brand-dark border-b-2 border-brand-primary transition-all py-1">Sports
+                        Academy</a>
+                    <a href="#"
+                        class="text-[14px] font-medium text-slate-600 hover:text-brand-dark hover:border-brand-primary border-b-2 border-transparent transition-all py-1">About</a>
+                    <a href="#"
+                        class="text-[14px] font-medium text-slate-600 hover:text-brand-dark hover:border-brand-primary border-b-2 border-transparent transition-all py-1">Contact</a>
+                </nav>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="lg:hidden flex items-center gap-3">
+                <button id="mobile-menu-btn"
+                    class="text-brand-dark p-2 -mr-2 rounded-xl hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                    aria-label="Toggle Menu" aria-expanded="false">
+                    <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden transition-transform"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay"
+        class="fixed inset-0 bg-slate-900/20 backdrop-blur-sm z-40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"
+        aria-hidden="true"></div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu"
+        class="fixed top-[80px] left-0 right-0 bottom-0 bg-white z-40 -translate-x-full opacity-0 pointer-events-none lg:hidden overflow-y-auto pb-8 shadow-2xl flex flex-col border-t border-slate-100"
+        role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+        <div class="px-6 py-8 flex-1 flex flex-col gap-10">
+
+            <nav class="flex flex-col gap-8" aria-label="Mobile Main Navigation">
+                <a href="#" class="text-[22px] font-semibold text-brand-primary tracking-tight">Sports Academy</a>
+                <a href="#"
+                    class="text-[22px] font-medium text-brand-dark hover:text-brand-primary transition-colors tracking-tight">Become
+                    a Tutor</a>
+                <a href="#"
+                    class="text-[22px] font-medium text-brand-dark hover:text-brand-primary transition-colors tracking-tight">About</a>
+                <a href="#"
+                    class="text-[22px] font-medium text-brand-dark hover:text-brand-primary transition-colors tracking-tight">Contact</a>
+            </nav>
+
+            <hr class="border-slate-100 my-4">
+
+        </div>
+
+
+    </div>
+
+    <!-- Premium Hero Section -->
+    <main
+        class="relative w-full min-h-[80vh] lg:min-h-[85vh] bg-white overflow-hidden flex flex-col justify-center animate-fade-in pb-16 lg:pb-12 pt-[100px] lg:pt-[120px]">
+
+        <!-- Subtle Animated Background Elements -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <!-- Sweeping Wave to Top Right -->
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="waveGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#EFF6FF" />
+                        <stop offset="100%" stop-color="#DBEAFE" />
+                    </linearGradient>
+                </defs>
+                <path d="M0,100 L0,97 C30,99 50,95 70,80 C90,60 95,30 100,0 L100,100 Z" fill="url(#waveGradient)" />
+            </svg>
+            <!-- Top Right Blob -->
+            <div
+                class="absolute -top-[10%] -right-[5%] w-[600px] h-[600px] rounded-full bg-brand-primary/10 blur-[100px] orb-pulse">
+            </div>
+            <!-- Bottom Left Blob -->
+            <div class="absolute -bottom-[20%] -left-[10%] w-[800px] h-[800px] rounded-full bg-brand-secondary/10 blur-[120px] orb-pulse"
+                style="animation-delay: 2s;"></div>
+        </div>
+
+        <div
+            class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 h-full flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-8 mt-8 lg:mt-0">
+
+            <!-- LEFT COLUMN: Search Bar Only -->
+            <div class="w-full lg:w-[45%] flex flex-col justify-center z-30">
+                <!-- Premium Search Card -->
+                <div
+                    class="bg-white/80 backdrop-blur-2xl rounded-3xl p-3 sm:p-4 border border-white shadow-[0_20px_60px_-15px_rgba(37,99,235,0.15)] flex flex-col sm:flex-row items-center gap-2 w-full transform hover:shadow-[0_25px_65px_-10px_rgba(37,99,235,0.2)] transition-shadow duration-500">
+
+                    <!-- Search Input -->
+                    <div
+                        class="flex-1 flex items-center gap-3 px-4 py-3 w-full border-b sm:border-b-0 sm:border-r border-slate-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-primary/80 shrink-0"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" placeholder="What do you want to learn?"
+                            class="w-full bg-transparent border-none focus:outline-none text-brand-dark placeholder:text-slate-400 font-medium text-[15px]"
+                            aria-label="Search Course">
+                    </div>
+
+                    <!-- Search Button -->
+                    <button
+                        class="w-full sm:w-auto h-[52px] px-8 bg-gradient-to-r from-brand-primary to-brand-secondary text-white rounded-2xl font-semibold text-[15px] flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_-5px_rgba(37,99,235,0.4)] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 shrink-0">
+                        Search
+                    </button>
+                </div>
+                
+
+                <!-- Statistics Row -->
+                <div class="mt-10 flex items-center justify-between w-full py-4 border-y border-slate-200/60">
+                    <!-- Stat 1 -->
+                    <div class="flex-1 text-center lg:text-left px-2 lg:px-4 border-r border-slate-200/80">
+                        <div class="text-[22px] lg:text-[28px] font-bold text-brand-dark tracking-tight">15K+</div>
+                        <div class="text-[12px] lg:text-[13px] font-medium text-brand-gray mt-0.5 lg:mt-1">Verified Tutors</div>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="flex-1 text-center lg:text-left px-2 lg:px-4 border-r border-slate-200/80">
+                        <div class="text-[22px] lg:text-[28px] font-bold text-brand-dark tracking-tight">50K+</div>
+                        <div class="text-[12px] lg:text-[13px] font-medium text-brand-gray mt-0.5 lg:mt-1">Students</div>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="flex-1 text-center lg:text-left px-2 lg:px-4 border-r border-slate-200/80">
+                        <div class="text-[22px] lg:text-[28px] font-bold text-brand-dark tracking-tight">500+</div>
+                        <div class="text-[12px] lg:text-[13px] font-medium text-brand-gray mt-0.5 lg:mt-1">Courses</div>
+                    </div>
+                    <!-- Stat 4 -->
+                    <div class="flex-1 text-center lg:text-left px-2 lg:px-4">
+                        <div class="text-[22px] lg:text-[28px] font-bold text-brand-dark tracking-tight flex items-center justify-center lg:justify-start gap-1">
+                            4.9<span class="text-[#FBBF24] text-[18px] lg:text-[20px]">★</span></div>
+                        <div class="text-[12px] lg:text-[13px] font-medium text-brand-gray mt-0.5 lg:mt-1">Student Rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Content -->
+            <div class="w-full lg:w-[50%] flex flex-col justify-center pb-12 lg:pb-0 z-20">
+
+                <!-- Animated Text Slider Heading (Typewriter) -->
+                <div class="h-[150px] sm:h-[180px] md:h-[220px] lg:h-[260px] xl:h-[300px] mb-6 relative">
+                    <h1
+                        class="text-[32px] sm:text-[40px] lg:text-[48px] xl:text-[56px] font-bold text-brand-dark leading-[1.1] tracking-tight pr-2">
+                        <span id="typewriter-text">Find the Perfect Tutor For Every Learning Journey</span><span
+                            class="typewriter-cursor">&nbsp;</span>
+                    </h1>
+                </div>
+            </div>
+
+        </div>
+
+
+    </main>
+
+    <!-- Featured Teachers Section -->
+    <section id="featured-tutors" class="relative pt-12 lg:pt-16 pb-4 lg:pb-8 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row items-start md:items-center w-full mb-8 relative z-10 gap-4 md:gap-8">
+                <h2 class="flex items-center gap-2 text-[22px] sm:text-[28px] lg:text-[36px] font-bold text-brand-dark leading-[1.1] tracking-tight shrink-0">
+                    <span>Learn from the <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Top 1%</span></span>
+                </h2>
+                <div class="hidden md:block flex-1 h-[1px] bg-gradient-to-r from-slate-200 via-slate-200 to-transparent"></div>
+                <button class="shrink-0 h-[44px] sm:h-[52px] px-6 sm:px-8 rounded-full border-2 border-slate-200 text-brand-dark font-semibold text-[14px] sm:text-[15px] hover:border-brand-primary hover:text-brand-primary transition-colors duration-300">View All Tutors</button>
+            </div>
+
+            <!-- Slider Layout -->
+            <div class="flex overflow-x-auto pb-4 lg:pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 gap-4 lg:gap-6 snap-x snap-mandatory hide-scrollbar">
+                
+                <!-- Tutor Card 1 -->
+                <div class="shrink-0 w-[85vw] sm:w-[380px] snap-center group bg-white rounded-[20px] p-2.5 sm:p-3 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1 flex items-center gap-3 sm:gap-4">
+                    <!-- Image Left -->
+                    <div class="relative w-[90px] h-[100px] sm:w-[120px] sm:h-[130px] shrink-0 rounded-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300" alt="Dr. Aditi Sharma" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-2 right-2 bg-brand-primary text-white p-1 rounded-full shadow-sm" title="Verified Tutor">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Details Right -->
+                    <div class="flex-1 py-1 pr-1 sm:pr-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1 sm:mb-2">
+                            <h3 class="flex items-center gap-1 text-[14px] sm:text-[16px] font-bold text-brand-dark tracking-tight leading-tight">
+                                Dr. Aditi Sharma
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 sm:w-5 sm:h-5 text-green-500 shrink-0">
+                                    <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0 1 12 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 0 1 3.498 1.307 4.491 4.491 0 0 1 1.307 3.497A4.49 4.49 0 0 1 21.75 12a4.49 4.49 0 0 1-1.549 3.397 4.491 4.491 0 0 1-1.307 3.497 4.491 4.491 0 0 1-3.497 1.307A4.49 4.49 0 0 1 12 21.75a4.49 4.49 0 0 1-3.397-1.549 4.49 4.49 0 0 1-3.498-1.306 4.491 4.491 0 0 1-1.307-3.498A4.49 4.49 0 0 1 2.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 0 1 1.307-3.497 4.49 4.49 0 0 1 3.497-1.307Zm7.007 6.387a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                                </svg>
+                            </h3>
+                            <div class="flex items-center gap-0.5 bg-amber-50 px-1.5 py-0.5 rounded text-[11px] font-bold text-amber-500">
+                                <span>★</span><span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="text-[12px] sm:text-[13px] text-brand-gray mb-2 sm:mb-3 line-clamp-1">Ph.D. in Applied Math. 10+ yrs exp.</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-blue-50 text-brand-primary text-[10px] font-semibold px-2 py-0.5 rounded-md">Math</span>
+                                <span class="bg-blue-50 text-brand-primary text-[10px] font-semibold px-2 py-0.5 rounded-md">Physics</span>
+                            </div>
+                            <button class="shrink-0 h-[28px] sm:h-[32px] px-3 sm:px-4 rounded-lg bg-brand-light text-brand-dark font-semibold text-[11px] sm:text-[12px] group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tutor Card 2 -->
+                <div class="shrink-0 w-[85vw] sm:w-[380px] snap-center group bg-white rounded-[20px] p-2.5 sm:p-3 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1 flex items-center gap-3 sm:gap-4">
+                    <!-- Image Left -->
+                    <div class="relative w-[90px] h-[100px] sm:w-[120px] sm:h-[130px] shrink-0 rounded-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558222218-b7b54eede3f3?auto=format&fit=crop&q=80&w=300" alt="Rohan Desai" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-2 right-2 bg-brand-primary text-white p-1 rounded-full shadow-sm" title="Verified Tutor">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Details Right -->
+                    <div class="flex-1 py-1 pr-1 sm:pr-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1 sm:mb-2">
+                            <h3 class="flex items-center gap-1 text-[14px] sm:text-[16px] font-bold text-brand-dark tracking-tight leading-tight">
+                                Rohan Desai
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 sm:w-5 sm:h-5 text-green-500 shrink-0">
+                                    <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0 1 12 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 0 1 3.498 1.307 4.491 4.491 0 0 1 1.307 3.497A4.49 4.49 0 0 1 21.75 12a4.49 4.49 0 0 1-1.549 3.397 4.491 4.491 0 0 1-1.307 3.497 4.491 4.491 0 0 1-3.497 1.307A4.49 4.49 0 0 1 12 21.75a4.49 4.49 0 0 1-3.397-1.549 4.49 4.49 0 0 1-3.498-1.306 4.491 4.491 0 0 1-1.307-3.498A4.49 4.49 0 0 1 2.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 0 1 1.307-3.497 4.49 4.49 0 0 1 3.497-1.307Zm7.007 6.387a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                                </svg>
+                            </h3>
+                            <div class="flex items-center gap-0.5 bg-amber-50 px-1.5 py-0.5 rounded text-[11px] font-bold text-amber-500">
+                                <span>★</span><span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="text-[12px] sm:text-[13px] text-brand-gray mb-2 sm:mb-3 line-clamp-1">Pro musician & composer.</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-purple-50 text-brand-secondary text-[10px] font-semibold px-2 py-0.5 rounded-md">Guitar</span>
+                                <span class="bg-purple-50 text-brand-secondary text-[10px] font-semibold px-2 py-0.5 rounded-md">Vocals</span>
+                            </div>
+                            <button class="shrink-0 h-[28px] sm:h-[32px] px-3 sm:px-4 rounded-lg bg-brand-light text-brand-dark font-semibold text-[11px] sm:text-[12px] group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tutor Card 3 -->
+                <div class="shrink-0 w-[85vw] sm:w-[380px] snap-center group bg-white rounded-[20px] p-2.5 sm:p-3 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1 flex items-center gap-3 sm:gap-4">
+                    <!-- Image Left -->
+                    <div class="relative w-[90px] h-[100px] sm:w-[120px] sm:h-[130px] shrink-0 rounded-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=300" alt="Arjun Patel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-2 right-2 bg-brand-primary text-white p-1 rounded-full shadow-sm" title="Verified Tutor">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Details Right -->
+                    <div class="flex-1 py-1 pr-1 sm:pr-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1 sm:mb-2">
+                            <h3 class="flex items-center gap-1 text-[14px] sm:text-[16px] font-bold text-brand-dark tracking-tight leading-tight">
+                                Arjun Patel
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 sm:w-5 sm:h-5 text-green-500 shrink-0">
+                                    <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0 1 12 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 0 1 3.498 1.307 4.491 4.491 0 0 1 1.307 3.497A4.49 4.49 0 0 1 21.75 12a4.49 4.49 0 0 1-1.549 3.397 4.491 4.491 0 0 1-1.307 3.497 4.491 4.491 0 0 1-3.497 1.307A4.49 4.49 0 0 1 12 21.75a4.49 4.49 0 0 1-3.397-1.549 4.49 4.49 0 0 1-3.498-1.306 4.491 4.491 0 0 1-1.307-3.498A4.49 4.49 0 0 1 2.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 0 1 1.307-3.497 4.49 4.49 0 0 1 3.497-1.307Zm7.007 6.387a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                                </svg>
+                            </h3>
+                            <div class="flex items-center gap-0.5 bg-amber-50 px-1.5 py-0.5 rounded text-[11px] font-bold text-amber-500">
+                                <span>★</span><span>5.0</span>
+                            </div>
+                        </div>
+                        <p class="text-[12px] sm:text-[13px] text-brand-gray mb-2 sm:mb-3 line-clamp-1">Former FAANG engineer.</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-cyan-50 text-brand-accent text-[10px] font-semibold px-2 py-0.5 rounded-md">Comp Sci</span>
+                                <span class="bg-cyan-50 text-brand-accent text-[10px] font-semibold px-2 py-0.5 rounded-md">Python</span>
+                            </div>
+                            <button class="shrink-0 h-[28px] sm:h-[32px] px-3 sm:px-4 rounded-lg bg-brand-light text-brand-dark font-semibold text-[11px] sm:text-[12px] group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tutor Card 4 -->
+                <div class="shrink-0 w-[85vw] sm:w-[380px] snap-center group bg-white rounded-[20px] p-2.5 sm:p-3 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1 flex items-center gap-3 sm:gap-4">
+                    <!-- Image Left -->
+                    <div class="relative w-[90px] h-[100px] sm:w-[120px] sm:h-[130px] shrink-0 rounded-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&q=80&w=300" alt="Priya Singh" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-2 right-2 bg-brand-primary text-white p-1 rounded-full shadow-sm" title="Verified Tutor">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Details Right -->
+                    <div class="flex-1 py-1 pr-1 sm:pr-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1 sm:mb-2">
+                            <h3 class="flex items-center gap-1 text-[14px] sm:text-[16px] font-bold text-brand-dark tracking-tight leading-tight">
+                                Priya Singh
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 sm:w-5 sm:h-5 text-green-500 shrink-0">
+                                    <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0 1 12 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 0 1 3.498 1.307 4.491 4.491 0 0 1 1.307 3.497A4.49 4.49 0 0 1 21.75 12a4.49 4.49 0 0 1-1.549 3.397 4.491 4.491 0 0 1-1.307 3.497 4.491 4.491 0 0 1-3.497 1.307A4.49 4.49 0 0 1 12 21.75a4.49 4.49 0 0 1-3.397-1.549 4.49 4.49 0 0 1-3.498-1.306 4.491 4.491 0 0 1-1.307-3.498A4.49 4.49 0 0 1 2.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 0 1 1.307-3.497 4.49 4.49 0 0 1 3.497-1.307Zm7.007 6.387a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                                </svg>
+                            </h3>
+                            <div class="flex items-center gap-0.5 bg-amber-50 px-1.5 py-0.5 rounded text-[11px] font-bold text-amber-500">
+                                <span>★</span><span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="text-[12px] sm:text-[13px] text-brand-gray mb-2 sm:mb-3 line-clamp-1">Certified IELTS examiner.</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-rose-50 text-rose-500 text-[10px] font-semibold px-2 py-0.5 rounded-md">IELTS</span>
+                                <span class="bg-rose-50 text-rose-500 text-[10px] font-semibold px-2 py-0.5 rounded-md">English</span>
+                            </div>
+                            <button class="shrink-0 h-[28px] sm:h-[32px] px-3 sm:px-4 rounded-lg bg-brand-light text-brand-dark font-semibold text-[11px] sm:text-[12px] group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">View</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Categories Section -->
+    <section id="explore-categories" class="relative pt-12 lg:pt-16 pb-6 lg:pb-8 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row items-start md:items-center w-full mb-8 relative z-10 gap-4 md:gap-8">
+                <h2 class="text-[22px] sm:text-[28px] lg:text-[36px] font-bold text-brand-dark leading-[1.1] tracking-tight shrink-0">
+                    Explore <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Tuition</span>
+                </h2>
+                <div class="hidden md:block flex-1 h-[1px] bg-gradient-to-r from-slate-200 via-slate-200 to-transparent"></div>
+                <button class="shrink-0 h-[44px] sm:h-[52px] px-6 sm:px-8 rounded-full border-2 border-slate-200 text-brand-dark font-semibold text-[14px] sm:text-[15px] hover:border-brand-primary hover:text-brand-primary transition-colors duration-300">View All Categories</button>
+            </div>
+
+            <!-- Tuition Sub-section -->
+            <div class="mb-10">
+               
+
+                <!-- Category Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+                    
+                    <!-- Card 1 -->
+                    <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=400" alt="Class 9 Tuition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                        <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Class 9 Tuition</h4>
+                    </a>
+
+                    <!-- Card 2 -->
+                    <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                            <img src="https://images.unsplash.com/photo-1427504494785-319ce5148dc8?auto=format&fit=crop&q=80&w=400" alt="Class 10 Tuition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                        <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Class 10 Tuition</h4>
+                    </a>
+
+                    <!-- Card 3 -->
+                    <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=400" alt="Class 11 Tuition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                        <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Class 11 Tuition</h4>
+                    </a>
+
+                    <!-- Card 4 -->
+                    <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=400" alt="Class 12 Tuition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                        <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Class 12 Tuition</h4>
+                    </a>
+
+                    <!-- Card 5 -->
+                    <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=400" alt="BTech Tuition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                        <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">BTech Tuition</h4>
+                    </a>
+
+                    <!-- Card 6 -->
+                    <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                            <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&q=80&w=400" alt="Nursery-KG Tuition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                        <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Nursery-KG Tuition</h4>
+                    </a>
+
+                    <!-- Card 7 -->
+                    <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=400" alt="Class I-V Tuition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                        <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Class I-V Tuition</h4>
+                    </a>
+
+                    <!-- Card 8 -->
+                    <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=400" alt="Class 6 Tuition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                        <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Class 6 Tuition</h4>
+                    </a>
+
+                    <!-- Card 9 -->
+                    <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=400" alt="Class 7 Tuition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                        <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Class 7 Tuition</h4>
+                    </a>
+
+                    <!-- Card 10 -->
+                    <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                            <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&q=80&w=400" alt="Class 8 Tuition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                        <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Class 8 Tuition</h4>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Languages Section -->
+    <section id="explore-languages" class="relative pt-6 lg:pt-8 pb-6 lg:pb-8 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row items-start md:items-center w-full mb-8 relative z-10 gap-4 md:gap-8">
+                <h2 class="text-[22px] sm:text-[28px] lg:text-[36px] font-bold text-brand-dark leading-[1.1] tracking-tight shrink-0">
+                    Explore <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Languages</span>
+                </h2>
+                <div class="hidden md:block flex-1 h-[1px] bg-gradient-to-r from-slate-200 via-slate-200 to-transparent"></div>
+                <button class="shrink-0 h-[44px] sm:h-[52px] px-6 sm:px-8 rounded-full border-2 border-slate-200 text-brand-dark font-semibold text-[14px] sm:text-[15px] hover:border-brand-primary hover:text-brand-primary transition-colors duration-300">View All Languages</button>
+            </div>
+
+            <!-- Category Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+                
+                <!-- Card 1 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=400" alt="IELTS Coaching" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">IELTS Coaching</h4>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&q=80&w=400" alt="Spoken English" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Spoken English</h4>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dc2b?auto=format&fit=crop&q=80&w=400" alt="German Language" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">German Language</h4>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=400" alt="French Language" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">French Language</h4>
+                </a>
+
+                <!-- Card 5 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&q=80&w=400" alt="Hindi Language" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Hindi Language</h4>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Hobbies Section -->
+    <section id="explore-hobbies" class="relative pt-6 lg:pt-8 pb-6 lg:pb-8 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row items-start md:items-center w-full mb-8 relative z-10 gap-4 md:gap-8">
+                <h2 class="text-[22px] sm:text-[28px] lg:text-[36px] font-bold text-brand-dark leading-[1.1] tracking-tight shrink-0">
+                    Explore <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Hobbies</span>
+                </h2>
+                <div class="hidden md:block flex-1 h-[1px] bg-gradient-to-r from-slate-200 via-slate-200 to-transparent"></div>
+                <button class="shrink-0 h-[44px] sm:h-[52px] px-6 sm:px-8 rounded-full border-2 border-slate-200 text-brand-dark font-semibold text-[14px] sm:text-[15px] hover:border-brand-primary hover:text-brand-primary transition-colors duration-300">View All Hobbies</button>
+            </div>
+
+            <!-- Category Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+                
+                <!-- Card 1 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=400" alt="Yoga" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Yoga</h4>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&q=80&w=400" alt="Guitar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Guitar</h4>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=400" alt="Dance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Dance</h4>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1516280440502-86118d044f51?auto=format&fit=crop&q=80&w=400" alt="Vocal Music" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Vocal Music</h4>
+                </a>
+
+                <!-- Card 5 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=400" alt="Personality Development Training" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-bold text-brand-dark group-hover:text-brand-primary transition-colors pb-1 truncate px-1 w-full" title="Personality Development Training">Personality Development</h4>
+                </a>
+
+                <!-- Card 6 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=400" alt="Photography" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Photography</h4>
+                </a>
+
+                <!-- Card 7 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=400" alt="Drawing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Drawing</h4>
+                </a>
+
+                <!-- Card 8 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=400" alt="Personal Trainer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Personal Trainer</h4>
+                </a>
+
+                <!-- Card 9 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=400" alt="Cooking" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Cooking</h4>
+                </a>
+
+                <!-- Card 10 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&q=80&w=400" alt="Keyboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Keyboard</h4>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Performing Academy Section -->
+    <section id="top-academy" class="relative pt-6 lg:pt-8 pb-6 lg:pb-8 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row items-start md:items-center w-full mb-8 relative z-10 gap-4 md:gap-8">
+                <h2 class="text-[22px] sm:text-[28px] lg:text-[36px] font-bold text-brand-dark leading-[1.1] tracking-tight shrink-0">
+                    Top Performing <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Academy</span>
+                </h2>
+                <div class="hidden md:block flex-1 h-[1px] bg-gradient-to-r from-slate-200 via-slate-200 to-transparent"></div>
+                <button class="shrink-0 h-[44px] sm:h-[52px] px-6 sm:px-8 rounded-full border-2 border-slate-200 text-brand-dark font-semibold text-[14px] sm:text-[15px] hover:border-brand-primary hover:text-brand-primary transition-colors duration-300">View All Academies</button>
+            </div>
+
+            <!-- Slider Layout -->
+            <div class="flex overflow-x-auto pb-4 lg:pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 gap-4 lg:gap-6 snap-x snap-mandatory hide-scrollbar">
+                
+                <!-- Academy Card 1 -->
+                <div class="shrink-0 w-[85vw] sm:w-[380px] snap-center group bg-white rounded-[20px] p-2.5 sm:p-3 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1 flex items-center gap-3 sm:gap-4">
+                    <!-- Image Left -->
+                    <div class="relative w-[90px] h-[100px] sm:w-[120px] sm:h-[130px] shrink-0 rounded-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=300" alt="Excel Science Academy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-2 right-2 bg-brand-primary text-white p-1 rounded-full shadow-sm" title="Verified Academy">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Details Right -->
+                    <div class="flex-1 py-1 pr-1 sm:pr-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1 sm:mb-2">
+                            <h3 class="text-[14px] sm:text-[16px] font-bold text-brand-dark tracking-tight leading-tight">Excel Science Academy</h3>
+                            <div class="flex items-center gap-0.5 bg-amber-50 px-1.5 py-0.5 rounded text-[11px] font-bold text-amber-500">
+                                <span>★</span><span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="text-[12px] sm:text-[13px] text-brand-gray mb-2 sm:mb-3 line-clamp-1">Premier JEE & NEET Coaching.</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-blue-50 text-brand-primary text-[10px] font-semibold px-2 py-0.5 rounded-md">JEE</span>
+                                <span class="bg-blue-50 text-brand-primary text-[10px] font-semibold px-2 py-0.5 rounded-md">NEET</span>
+                            </div>
+                            <button class="shrink-0 h-[28px] sm:h-[32px] px-3 sm:px-4 rounded-lg bg-brand-light text-brand-dark font-semibold text-[11px] sm:text-[12px] group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academy Card 2 -->
+                <div class="shrink-0 w-[85vw] sm:w-[380px] snap-center group bg-white rounded-[20px] p-2.5 sm:p-3 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1 flex items-center gap-3 sm:gap-4">
+                    <!-- Image Left -->
+                    <div class="relative w-[90px] h-[100px] sm:w-[120px] sm:h-[130px] shrink-0 rounded-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=300" alt="Global Commerce Institute" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-2 right-2 bg-brand-primary text-white p-1 rounded-full shadow-sm" title="Verified Academy">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Details Right -->
+                    <div class="flex-1 py-1 pr-1 sm:pr-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1 sm:mb-2">
+                            <h3 class="text-[14px] sm:text-[16px] font-bold text-brand-dark tracking-tight leading-tight line-clamp-1">Global Commerce Inst.</h3>
+                            <div class="flex items-center gap-0.5 bg-amber-50 px-1.5 py-0.5 rounded text-[11px] font-bold text-amber-500">
+                                <span>★</span><span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="text-[12px] sm:text-[13px] text-brand-gray mb-2 sm:mb-3 line-clamp-1">Expert faculty for CA & CS.</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-emerald-50 text-emerald-600 text-[10px] font-semibold px-2 py-0.5 rounded-md">CA</span>
+                                <span class="bg-emerald-50 text-emerald-600 text-[10px] font-semibold px-2 py-0.5 rounded-md">CS</span>
+                            </div>
+                            <button class="shrink-0 h-[28px] sm:h-[32px] px-3 sm:px-4 rounded-lg bg-brand-light text-brand-dark font-semibold text-[11px] sm:text-[12px] group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academy Card 3 -->
+                <div class="shrink-0 w-[85vw] sm:w-[380px] snap-center group bg-white rounded-[20px] p-2.5 sm:p-3 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1 flex items-center gap-3 sm:gap-4">
+                    <!-- Image Left -->
+                    <div class="relative w-[90px] h-[100px] sm:w-[120px] sm:h-[130px] shrink-0 rounded-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&q=80&w=300" alt="Pioneer Arts School" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-2 right-2 bg-brand-primary text-white p-1 rounded-full shadow-sm" title="Verified Academy">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Details Right -->
+                    <div class="flex-1 py-1 pr-1 sm:pr-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1 sm:mb-2">
+                            <h3 class="text-[14px] sm:text-[16px] font-bold text-brand-dark tracking-tight leading-tight">Pioneer Arts School</h3>
+                            <div class="flex items-center gap-0.5 bg-amber-50 px-1.5 py-0.5 rounded text-[11px] font-bold text-amber-500">
+                                <span>★</span><span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="text-[12px] sm:text-[13px] text-brand-gray mb-2 sm:mb-3 line-clamp-1">Top rated design institute.</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-rose-50 text-rose-500 text-[10px] font-semibold px-2 py-0.5 rounded-md">Design</span>
+                                <span class="bg-rose-50 text-rose-500 text-[10px] font-semibold px-2 py-0.5 rounded-md">Arts</span>
+                            </div>
+                            <button class="shrink-0 h-[28px] sm:h-[32px] px-3 sm:px-4 rounded-lg bg-brand-light text-brand-dark font-semibold text-[11px] sm:text-[12px] group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academy Card 4 -->
+                <div class="shrink-0 w-[85vw] sm:w-[380px] snap-center group bg-white rounded-[20px] p-2.5 sm:p-3 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1 flex items-center gap-3 sm:gap-4">
+                    <!-- Image Left -->
+                    <div class="relative w-[90px] h-[100px] sm:w-[120px] sm:h-[130px] shrink-0 rounded-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=300" alt="Elite Tech Academy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-2 right-2 bg-brand-primary text-white p-1 rounded-full shadow-sm" title="Verified Academy">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Details Right -->
+                    <div class="flex-1 py-1 pr-1 sm:pr-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1 sm:mb-2">
+                            <h3 class="text-[14px] sm:text-[16px] font-bold text-brand-dark tracking-tight leading-tight">Elite Tech Academy</h3>
+                            <div class="flex items-center gap-0.5 bg-amber-50 px-1.5 py-0.5 rounded text-[11px] font-bold text-amber-500">
+                                <span>★</span><span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="text-[12px] sm:text-[13px] text-brand-gray mb-2 sm:mb-3 line-clamp-1">Learn from industry experts.</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-purple-50 text-brand-secondary text-[10px] font-semibold px-2 py-0.5 rounded-md">Coding</span>
+                                <span class="bg-purple-50 text-brand-secondary text-[10px] font-semibold px-2 py-0.5 rounded-md">BTech</span>
+                            </div>
+                            <button class="shrink-0 h-[28px] sm:h-[32px] px-3 sm:px-4 rounded-lg bg-brand-light text-brand-dark font-semibold text-[11px] sm:text-[12px] group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">View</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Sports Academy Section -->
+    <section id="explore-sports" class="relative pt-6 lg:pt-8 pb-12 lg:pb-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row items-start md:items-center w-full mb-8 relative z-10 gap-4 md:gap-8">
+                <h2 class="text-[22px] sm:text-[28px] lg:text-[36px] font-bold text-brand-dark leading-[1.1] tracking-tight shrink-0">
+                    Explore <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Sports Academy</span>
+                </h2>
+                <div class="hidden md:block flex-1 h-[1px] bg-gradient-to-r from-slate-200 via-slate-200 to-transparent"></div>
+                <button class="shrink-0 h-[44px] sm:h-[52px] px-6 sm:px-8 rounded-full border-2 border-slate-200 text-brand-dark font-semibold text-[14px] sm:text-[15px] hover:border-brand-primary hover:text-brand-primary transition-colors duration-300">View All Sports</button>
+            </div>
+
+            <!-- Category Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+                
+                <!-- Card 1 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=400" alt="Cricket" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Cricket</h4>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1518605368461-1e1e38a2bc4b?auto=format&fit=crop&q=80&w=400" alt="Football" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Football</h4>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&q=80&w=400" alt="Basketball" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Basketball</h4>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&q=80&w=400" alt="Tennis" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Tennis</h4>
+                </a>
+
+                <!-- Card 5 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1530549387725-09bd23659c00?auto=format&fit=crop&q=80&w=400" alt="Swimming" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Swimming</h4>
+                </a>
+
+                <!-- Card 6 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&q=80&w=400" alt="Badminton" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Badminton</h4>
+                </a>
+
+                <!-- Card 7 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1609710228159-0fa9bd7c0827?auto=format&fit=crop&q=80&w=400" alt="Table Tennis" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Table Tennis</h4>
+                </a>
+
+                <!-- Card 8 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1515523110800-9415d13b84a8?auto=format&fit=crop&q=80&w=400" alt="Gymnastics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Gymnastics</h4>
+                </a>
+
+                <!-- Card 9 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&q=80&w=400" alt="Martial Arts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Martial Arts</h4>
+                </a>
+
+                <!-- Card 10 -->
+                <a href="#" class="group flex flex-col bg-white rounded-[20px] border border-slate-100 p-2 sm:p-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 relative">
+                        <img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&q=80&w=400" alt="Chess" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-center text-[12px] sm:text-[13px] font-extrabold text-black group-hover:text-brand-primary transition-colors pb-1">Chess</h4>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Become a Tutor CTA Section -->
+    <section id="become-tutor" class="relative py-8 lg:py-10 bg-[#eef5fc]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8 relative z-10">
+                
+                <!-- Text Content (Left) -->
+                <div class="lg:w-1/2 max-w-xl text-center lg:text-left">
+                    <h2 class="text-[32px] sm:text-[40px] lg:text-[48px] font-bold text-slate-700 leading-[1.1] tracking-tight mb-3">
+                        Looking to teach?
+                    </h2>
+                    <p class="text-[16px] sm:text-[18px] text-slate-500 mb-6 leading-relaxed">
+                        Join UrbanPro and connect with more than 55 Lakh students on the platform. Create a strong profile and grow your network.
+                    </p>
+                    <button class="h-[44px] sm:h-[48px] px-8 sm:px-10 rounded shadow-sm bg-[#0a58ca] text-white font-medium text-[15px] hover:bg-[#084298] transition-colors duration-300">
+                        Signup as a Tutor
+                    </button>
+                </div>
+
+                <!-- Image Collage (Right) -->
+                <div class="lg:w-1/2 flex justify-center lg:justify-end relative">
+                    <div class="relative w-[300px] h-[300px] sm:w-[380px] sm:h-[380px] flex-shrink-0">
+                        <!-- Center large -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160px] h-[160px] sm:w-[220px] sm:h-[220px] rounded-full border-4 border-white overflow-hidden shadow-xl z-20 hover:scale-105 transition-transform duration-300">
+                            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&q=80&w=300" alt="Tutor" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Top Left -->
+                        <div class="absolute top-[5%] left-[5%] sm:top-[2%] sm:left-[8%] w-[100px] h-[100px] sm:w-[130px] sm:h-[130px] rounded-full border-4 border-white overflow-hidden shadow-lg z-10 hover:scale-105 transition-transform duration-300">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300" alt="Tutor" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Bottom Left -->
+                        <div class="absolute bottom-[10%] left-[-5%] sm:bottom-[15%] sm:left-[0%] w-[110px] h-[110px] sm:w-[150px] sm:h-[150px] rounded-full border-4 border-white overflow-hidden shadow-lg z-30 hover:scale-105 transition-transform duration-300">
+                            <img src="https://images.unsplash.com/photo-1558222218-b7b54eede3f3?auto=format&fit=crop&q=80&w=300" alt="Tutor" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Top Right -->
+                        <div class="absolute top-[10%] right-[0%] sm:top-[10%] sm:right-[5%] w-[120px] h-[120px] sm:w-[160px] sm:h-[160px] rounded-full border-4 border-white overflow-hidden shadow-lg z-10 hover:scale-105 transition-transform duration-300">
+                            <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&q=80&w=300" alt="Tutor" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Bottom Right -->
+                        <div class="absolute bottom-[5%] right-[5%] sm:bottom-[5%] sm:right-[15%] w-[90px] h-[90px] sm:w-[120px] sm:h-[120px] rounded-full border-4 border-white overflow-hidden shadow-lg z-20 hover:scale-105 transition-transform duration-300">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300" alt="Tutor" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section id="how-it-works" class="relative py-10 lg:py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <div class="text-center mb-10 sm:mb-12">
+                <h2 class="text-[22px] sm:text-[28px] lg:text-[36px] font-bold text-slate-700 leading-[1.1] tracking-tight">
+                    How it Works?
+                </h2>
+            </div>
+
+            <div class="relative w-full max-w-5xl mx-auto mb-8 sm:mb-10">
+                <!-- Connecting Line (Desktop Only) -->
+                <div class="hidden md:block absolute top-[24px] left-[15%] right-[15%] h-[2px] bg-slate-200 z-0"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 relative z-10">
+                    
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-12 h-12 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-[18px] mb-4 ring-[8px] ring-white relative z-10">
+                            1
+                        </div>
+                        <div class="w-[88px] h-[88px] rounded-full bg-[#56dcb0] text-white flex items-center justify-center mb-4 shadow-[0_8px_25px_rgba(86,220,176,0.4)] group-hover:-translate-y-2 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </div>
+                        <h3 class="text-[18px] sm:text-[20px] font-bold text-slate-800 mb-3">Explore Options</h3>
+                        <p class="text-[14px] sm:text-[15px] text-slate-500 leading-relaxed px-4">
+                            Explore courses, sports academies, hobbies, or languages that spark your interest.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-12 h-12 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-[18px] mb-4 ring-[8px] ring-white relative z-10">
+                            2
+                        </div>
+                        <div class="w-[88px] h-[88px] rounded-full bg-[#56dcb0] text-white flex items-center justify-center mb-4 shadow-[0_8px_25px_rgba(86,220,176,0.4)] group-hover:-translate-y-2 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="8.5" cy="7" r="4"></circle>
+                                <polyline points="17 11 19 13 23 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="text-[18px] sm:text-[20px] font-bold text-slate-800 mb-3">Find Your Match</h3>
+                        <p class="text-[14px] sm:text-[15px] text-slate-500 leading-relaxed px-4">
+                            Find the perfect tutor or academy that aligns with your specific learning needs.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-12 h-12 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-[18px] mb-4 ring-[8px] ring-white relative z-10">
+                            3
+                        </div>
+                        <div class="w-[88px] h-[88px] rounded-full bg-[#56dcb0] text-white flex items-center justify-center mb-4 shadow-[0_8px_25px_rgba(86,220,176,0.4)] group-hover:-translate-y-2 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </div>
+                        <h3 class="text-[18px] sm:text-[20px] font-bold text-slate-800 mb-3">Start Learning</h3>
+                        <p class="text-[14px] sm:text-[15px] text-slate-500 leading-relaxed px-4">
+                            Connect easily and start your journey with the top 1% experts.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="flex justify-center">
+                <button class="h-[44px] sm:h-[48px] px-8 sm:px-12 rounded shadow-sm bg-[#0a58ca] text-white font-medium text-[15px] sm:text-[16px] hover:bg-[#084298] transition-colors duration-300">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Reviews Section -->
+    <section id="student-reviews" class="relative pt-12 lg:pt-16 pb-12 lg:pb-16 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row items-start md:items-center w-full mb-8 relative z-10 gap-4 md:gap-8">
+                <h2 class="text-[22px] sm:text-[28px] lg:text-[36px] font-bold text-brand-dark leading-[1.1] tracking-tight shrink-0">
+                    Student <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Reviews</span>
+                </h2>
+                <div class="hidden md:block flex-1 h-[1px] bg-gradient-to-r from-slate-200 via-slate-200 to-transparent"></div>
+                <button class="shrink-0 h-[44px] sm:h-[52px] px-6 sm:px-8 rounded-full border-2 border-slate-200 text-brand-dark font-semibold text-[14px] sm:text-[15px] hover:border-brand-primary hover:text-brand-primary transition-colors duration-300">View All Reviews</button>
+            </div>
+
+            <!-- Slider Layout -->
+            <div class="flex overflow-x-auto pb-4 lg:pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 gap-4 lg:gap-6 snap-x snap-mandatory hide-scrollbar">
+                
+                <!-- Review Card 1 -->
+                <div class="shrink-0 w-[85vw] sm:w-[380px] snap-center group bg-white rounded-[20px] p-6 sm:p-8 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="flex items-center gap-1 mb-6">
+                        <!-- 5 Stars -->
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-[15px] sm:text-[16px] text-brand-gray leading-relaxed mb-8 italic">
+                        "I found the perfect math tutor for my board exams. The teaching style is excellent, and my grades have improved significantly in just a few months!"
+                    </p>
+                    <div class="flex items-center gap-4 mt-auto">
+                        <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&q=80&w=150" alt="Rahul" class="w-12 h-12 rounded-full object-cover shadow-sm">
+                        <div>
+                            <h4 class="text-[15px] font-bold text-brand-dark">Rahul Sharma</h4>
+                            <p class="text-[13px] text-brand-gray">Class 12 CBSE</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="shrink-0 w-[85vw] sm:w-[380px] snap-center group bg-white rounded-[20px] p-6 sm:p-8 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="flex items-center gap-1 mb-6">
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-[15px] sm:text-[16px] text-brand-gray leading-relaxed mb-8 italic">
+                        "Joining the tennis academy through this platform was the best decision. The coaches are highly professional and the facilities are top-notch."
+                    </p>
+                    <div class="flex items-center gap-4 mt-auto">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150" alt="Sneha" class="w-12 h-12 rounded-full object-cover shadow-sm">
+                        <div>
+                            <h4 class="text-[15px] font-bold text-brand-dark">Sneha Patel</h4>
+                            <p class="text-[13px] text-brand-gray">Tennis Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="shrink-0 w-[85vw] sm:w-[380px] snap-center group bg-white rounded-[20px] p-6 sm:p-8 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="flex items-center gap-1 mb-6">
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-[#FBBF24]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-[15px] sm:text-[16px] text-brand-gray leading-relaxed mb-8 italic">
+                        "I learned spoken English and my confidence has skyrocketed. The interactive sessions and live feedback really helped me get over my fear of public speaking."
+                    </p>
+                    <div class="flex items-center gap-4 mt-auto">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150" alt="Amit" class="w-12 h-12 rounded-full object-cover shadow-sm">
+                        <div>
+                            <h4 class="text-[15px] font-bold text-brand-dark">Amit Kumar</h4>
+                            <p class="text-[13px] text-brand-gray">Spoken English</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    </section>
+
+    <!-- Directory Section -->
+    <section id="directory" class="relative pt-10 pb-12">
+        <!-- Top Background Layer (Light Blue matching the screenshot) -->
+        <div class="absolute top-0 left-0 w-full h-[60%] bg-[#eef5fc] z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <h2 class="text-[22px] sm:text-[28px] lg:text-[36px] font-bold text-brand-dark leading-[1.1] tracking-tight mb-8">
+                Find a Tutor for <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Anything!</span>
+            </h2>
+            
+            <!-- White Box Container -->
+            <div class="bg-white rounded-[16px] shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] border border-slate-100 overflow-hidden mb-10">
+                <!-- Tabs -->
+                <div class="flex overflow-x-auto border-b border-slate-100 bg-slate-50 hide-scrollbar" id="directory-tabs">
+                    <button onclick="switchDirectoryTab('tab-online', this)" class="directory-tab px-6 py-4 font-bold text-brand-dark bg-white border-t-2 border-brand-primary text-[14px] sm:text-[15px] whitespace-nowrap shrink-0 transition-colors">Online Classes</button>
+                    <button onclick="switchDirectoryTab('tab-tuition', this)" class="directory-tab px-6 py-4 font-medium text-slate-500 hover:text-brand-dark hover:bg-slate-100 text-[14px] sm:text-[15px] whitespace-nowrap shrink-0 border-t-2 border-transparent transition-colors">Tuition</button>
+                    <button onclick="switchDirectoryTab('tab-languages', this)" class="directory-tab px-6 py-4 font-medium text-slate-500 hover:text-brand-dark hover:bg-slate-100 text-[14px] sm:text-[15px] whitespace-nowrap shrink-0 border-t-2 border-transparent transition-colors">Languages</button>
+                    <button onclick="switchDirectoryTab('tab-hobbies', this)" class="directory-tab px-6 py-4 font-medium text-slate-500 hover:text-brand-dark hover:bg-slate-100 text-[14px] sm:text-[15px] whitespace-nowrap shrink-0 border-t-2 border-transparent transition-colors">Hobby Classes</button>
+                    <button onclick="switchDirectoryTab('tab-it', this)" class="directory-tab px-6 py-4 font-medium text-slate-500 hover:text-brand-dark hover:bg-slate-100 text-[14px] sm:text-[15px] whitespace-nowrap shrink-0 border-t-2 border-transparent transition-colors">IT Courses</button>
+                    <button onclick="switchDirectoryTab('tab-exam', this)" class="directory-tab px-6 py-4 font-medium text-slate-500 hover:text-brand-dark hover:bg-slate-100 text-[14px] sm:text-[15px] whitespace-nowrap shrink-0 border-t-2 border-transparent transition-colors">Exam Coaching</button>
+                    <button onclick="switchDirectoryTab('tab-sports', this)" class="directory-tab px-6 py-4 font-medium text-slate-500 hover:text-brand-dark hover:bg-slate-100 text-[14px] sm:text-[15px] whitespace-nowrap shrink-0 border-t-2 border-transparent transition-colors">Sports Academy</button>
+                </div>
+                
+                <!-- Tab Content -->
+                <div class="p-6 md:p-8 lg:p-10">
+                    <!-- Online Classes Pane -->
+                    <div id="tab-online" class="directory-pane">
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-8">
+                        
+                        <!-- Tutions Group -->
+                        <div class="flex flex-col">
+                            <h4 class="font-bold text-brand-dark mb-4 text-[14px] sm:text-[15px]">Tutions</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Class 12 Tuition</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Class 11 Tuition</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Class 10 Tuition</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Class 9 Tuition</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Class 8 Tuition</a></li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col pt-0 lg:pt-[38px]">
+                            <h4 class="font-bold text-brand-dark mb-4 text-[14px] sm:text-[15px] block lg:hidden">More Tutions</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Class 7 Tuition</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Class 6 Tuition</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Class I-V Tuition</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">BCom Tuition</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">BTech Tuition</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Languages Group -->
+                        <div class="flex flex-col">
+                            <h4 class="font-bold text-brand-dark mb-4 text-[14px] sm:text-[15px]">Languages</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Spoken English</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">French Language</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Spanish Language</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">German Language</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Hindi Language</a></li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col pt-0 lg:pt-[38px]">
+                            <h4 class="font-bold text-brand-dark mb-4 text-[14px] sm:text-[15px] block lg:hidden">Language Tests</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">IELTS</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">PTE</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">TOEFL</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Hobbies Group -->
+                        <div class="flex flex-col">
+                            <h4 class="font-bold text-brand-dark mb-4 text-[14px] sm:text-[15px]">Hobbies</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Singing</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Yoga</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Dance</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Guitar</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Personality Development Training</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- More Group -->
+                        <div class="flex flex-col border-l-0 lg:border-l border-slate-100 pl-0 lg:pl-6">
+                            <h4 class="font-bold text-brand-dark mb-4 text-[14px] sm:text-[15px]">More</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Online Tutions</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Online Language Classes</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Online Hobby Classes</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Online IT Coaching</a></li>
+                                <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Online Exam Coaching</a></li>
+                            </ul>
+                        </div>
+
+                        </div>
+                    </div>
+                    
+                    <!-- Placeholder Panes for other tabs -->
+                    <div id="tab-tuition" class="directory-pane hidden">
+                        <div class="flex items-center justify-center h-[200px] text-slate-400 font-medium text-[15px]">Tuition categories coming soon...</div>
+                    </div>
+                    <div id="tab-languages" class="directory-pane hidden">
+                        <div class="flex items-center justify-center h-[200px] text-slate-400 font-medium text-[15px]">Languages categories coming soon...</div>
+                    </div>
+                    <div id="tab-hobbies" class="directory-pane hidden">
+                        <div class="flex items-center justify-center h-[200px] text-slate-400 font-medium text-[15px]">Hobby Classes categories coming soon...</div>
+                    </div>
+                    <div id="tab-it" class="directory-pane hidden">
+                        <div class="flex items-center justify-center h-[200px] text-slate-400 font-medium text-[15px]">IT Courses categories coming soon...</div>
+                    </div>
+                    <div id="tab-exam" class="directory-pane hidden">
+                        <div class="flex items-center justify-center h-[200px] text-slate-400 font-medium text-[15px]">Exam Coaching categories coming soon...</div>
+                    </div>
+
+                    <div id="tab-sports" class="directory-pane hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
+                            <!-- Indoor Sports Group -->
+                            <div class="flex flex-col">
+                                <h4 class="font-bold text-brand-dark mb-4 text-[14px] sm:text-[15px]">Indoor Sports</h4>
+                                <ul class="space-y-3">
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Badminton</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Table Tennis</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Chess</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Swimming</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Gymnastics</a></li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Outdoor Sports Group -->
+                            <div class="flex flex-col">
+                                <h4 class="font-bold text-brand-dark mb-4 text-[14px] sm:text-[15px]">Outdoor Sports</h4>
+                                <ul class="space-y-3">
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Cricket</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Football</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Tennis</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Basketball</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Athletics</a></li>
+                                </ul>
+                            </div>
+                            
+                            <!-- More Sports Group -->
+                            <div class="flex flex-col border-l-0 lg:border-l border-slate-100 pl-0 lg:pl-6">
+                                <h4 class="font-bold text-brand-dark mb-4 text-[14px] sm:text-[15px]">Martial Arts</h4>
+                                <ul class="space-y-3">
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Karate</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Taekwondo</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Judo</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Boxing</a></li>
+                                    <li><a href="#" class="text-[14px] font-medium text-brand-gray hover:text-brand-primary transition-colors">Kickboxing</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Logos -->
+            <div class="flex flex-wrap justify-center items-center gap-8 sm:gap-14 pt-4 opacity-50 grayscale hover:grayscale-0 transition-all duration-300">
+                <!-- Using clean typography to simulate the logos from screenshot without needing external assets -->
+                <span class="font-bold text-slate-800 text-[18px] sm:text-[22px] tracking-tighter">BangaloreMirror</span>
+                <span class="font-serif text-slate-800 text-[18px] sm:text-[22px] uppercase">The Economic Times</span>
+                <span class="font-sans font-bold text-slate-800 text-[18px] sm:text-[22px] tracking-tight">NextBigWhat</span>
+                <span class="font-bold text-slate-800 text-[16px] sm:text-[20px] uppercase tracking-widest border-l-4 border-brand-primary pl-2 leading-tight">YOUR<br>STORY</span>
+                <span class="font-bold text-slate-800 text-[20px] sm:text-[24px] tracking-tight">live<span class="text-[#10b981]">mint</span></span>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="relative bg-[#0a192f] text-slate-300 pt-12 pb-6 mt-10 lg:mt-16">
+        <!-- SVG Wave Top Separator -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-none rotate-180 -translate-y-full">
+            <svg class="relative block w-[calc(100%+1.3px)] h-[60px] sm:h-[90px] lg:h-[120px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-[#0a192f]"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-8">
+                <!-- Column 1: Brand -->
+                <div>
+                    <a href="#" class="inline-flex items-center gap-2 mb-4 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-secondary flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:shadow-brand-primary/30 transition-shadow">T</div>
+                        <span class="text-2xl font-bold text-white tracking-tight">Tutor<span class="text-brand-primary">.</span></span>
+                    </a>
+                    <p class="text-[15px] text-slate-400 leading-relaxed mb-4">
+                        Empowering students to achieve their dreams with top-tier tutors and premium sports academies, all in one place.
+                    </p>
+                    <!-- Socials -->
+                    <div class="flex items-center gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-colors duration-300">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-colors duration-300">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-colors duration-300">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-[17px] mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-[15px] text-slate-400 hover:text-white transition-colors inline-block hover:translate-x-1 duration-300">Find a Tutor</a></li>
+                        <li><a href="#" class="text-[15px] text-slate-400 hover:text-white transition-colors inline-block hover:translate-x-1 duration-300">Sports Academies</a></li>
+                        <li><a href="#" class="text-[15px] text-slate-400 hover:text-white transition-colors inline-block hover:translate-x-1 duration-300">How it Works</a></li>
+                        <li><a href="#" class="text-[15px] text-slate-400 hover:text-white transition-colors inline-block hover:translate-x-1 duration-300">Pricing & Plans</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Support -->
+                <div>
+                    <h4 class="text-white font-bold text-[17px] mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-[15px] text-slate-400 hover:text-white transition-colors inline-block hover:translate-x-1 duration-300">Help Center</a></li>
+                        <li><a href="#" class="text-[15px] text-slate-400 hover:text-white transition-colors inline-block hover:translate-x-1 duration-300">Terms of Service</a></li>
+                        <li><a href="#" class="text-[15px] text-slate-400 hover:text-white transition-colors inline-block hover:translate-x-1 duration-300">Privacy Policy</a></li>
+                        <li><a href="#" class="text-[15px] text-slate-400 hover:text-white transition-colors inline-block hover:translate-x-1 duration-300">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-slate-800 pt-4 flex flex-col md:flex-row items-center justify-between gap-2">
+                <p class="text-[14px] text-slate-500">© 2026 Tutor. All rights reserved.</p>
+                <div class="flex items-center gap-2 text-[14px] text-slate-500">
+                    Made in DLK Technology
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Minimal JavaScript for interactions -->
+    <script>
+        // Directory Tab Switcher
+        function switchDirectoryTab(tabId, buttonElement) {
+            // Update buttons
+            const tabs = document.querySelectorAll('.directory-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('font-bold', 'text-brand-dark', 'bg-white', 'border-brand-primary');
+                tab.classList.add('font-medium', 'text-slate-500', 'border-transparent');
+            });
+            buttonElement.classList.remove('font-medium', 'text-slate-500', 'border-transparent');
+            buttonElement.classList.add('font-bold', 'text-brand-dark', 'bg-white', 'border-brand-primary');
+
+            // Update panes
+            const panes = document.querySelectorAll('.directory-pane');
+            panes.forEach(pane => {
+                pane.classList.add('hidden');
+            });
+            document.getElementById(tabId).classList.remove('hidden');
+        }
+
+        // Header sticky scroll effect
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('mobile-menu-overlay');
+        const iconMenu = document.getElementById('icon-menu');
+        const iconClose = document.getElementById('icon-close');
+
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+
+            if (isMenuOpen) {
+                // Open menu
+                mobileMenu.classList.add('menu-open');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+
+                // Toggle icons with subtle rotation
+                iconMenu.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+
+                // Prevent background scrolling
+                document.body.style.overflow = 'hidden';
+                menuBtn.setAttribute('aria-expanded', 'true');
+            } else {
+                // Close menu
+                mobileMenu.classList.remove('menu-open');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+
+                // Toggle icons
+                iconMenu.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+
+                // Restore background scrolling
+                document.body.style.overflow = '';
+                menuBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        // Close menu on resize to desktop view
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024 && isMenuOpen) {
+                toggleMenu();
+            }
+        });
+
+        // Typewriter Effect
+        const typewriterTexts = [
+            "Find the Perfect Tutor For Every Learning Journey",
+            "Learn From Verified Experts Anytime, Anywhere",
+            "Discover 1000+ Courses Near You & Online"
+        ];
+
+        const typewriterElement = document.getElementById('typewriter-text');
+
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+
+        function type() {
+            if (!typewriterElement) return;
+
+            const currentText = typewriterTexts[textIndex];
+
+            if (isDeleting) {
+                typewriterElement.innerHTML = currentText.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 30; // deleting is faster
+            } else {
+                typewriterElement.innerHTML = currentText.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 70; // typing speed
+            }
+
+            let nextTimeout = typingSpeed;
+
+            // If finished typing a word
+            if (!isDeleting && charIndex === currentText.length) {
+                nextTimeout = 2500; // Pause at the end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % typewriterTexts.length;
+                nextTimeout = 500; // Pause before typing next
+            }
+
+            setTimeout(type, nextTimeout);
+        }
+
+        // Start typewriter
+        if (typewriterElement) {
+            setTimeout(type, 1000); // Initial delay
+        }
+    </script>
+</body>
+
+</html>

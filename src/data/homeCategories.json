@@ -1,0 +1,60 @@
+[
+  {
+    "title": "Higher Education",
+    "items": [
+      "University Tuition",
+      "Diploma Tuition",
+      "Engineering Tuition",
+      "BTech Tuition",
+      "BE Tuition",
+      "BSc Tuition",
+      "BCom Tuition",
+      "BBA Tuition",
+      "BA Tuition",
+      "MBBS Tuition",
+      "Pharmacy Tuition",
+      "MBA Tuition",
+      "MCA Tuition",
+      "MSc Tuition",
+      "MTech Tuition"
+    ]
+  },
+  {
+    "title": "Computer & IT",
+    "items": [
+      "Python",
+      "Java",
+      "C Programming",
+      "C++",
+      "JavaScript",
+      "React.js",
+      "Node.js",
+      "PHP",
+      "Laravel",
+      ".NET",
+      "Data Science",
+      "AI & Machine Learning",
+      "UI/UX Design",
+      "Cyber Security"
+    ]
+  },
+  {
+    "title": "Commerce",
+    "items": [
+      "Accounting",
+      "Finance",
+      "Economics",
+      "Business Studies",
+      "Statistics"
+    ]
+  },
+  {
+    "title": "Science",
+    "items": [
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "Mathematics"
+    ]
+  }
+]
